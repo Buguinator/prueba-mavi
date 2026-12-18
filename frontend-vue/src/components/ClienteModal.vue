@@ -3,6 +3,7 @@
   import { crearCliente, ErrorValidacion } from '@/services/clienteService'
   import type { ErroresCliente } from '@/types/cliente'
 
+  // emitir eventos para que el componente padre pueda reaccionar a los eventos del modal
   const emit = defineEmits<{ creado: []; cerrar: [] }>()
 
   const campos = [
@@ -21,6 +22,7 @@
   // showModal() centra el modal, atrapa el foco y permite cerrar con Escape
   onMounted(() => dialogo.value?.showModal())
 
+  // función para guardar el cliente
   async function guardar() {
     if (guardando.value) return
 
@@ -44,7 +46,7 @@
     }
   }
 
-  // Evita cerrar con Escape mientras se guarda
+  // evita cerrar con Escape mientras se guarda
   function alCancelar(evento: Event) {
     if (guardando.value) evento.preventDefault()
   }
