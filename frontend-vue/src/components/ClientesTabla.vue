@@ -4,6 +4,8 @@
   import { obtenerClientes } from '@/services/clienteService'
   import type { Cliente } from '@/types/cliente'
 
+  const emit = defineEmits<{ editar: [cliente: Cliente] }>()
+
   const clientes = ref<Cliente[]>([])
   const cargando = ref(true)
   const error = ref(false)
@@ -30,8 +32,8 @@
 
 <template>
   
-  <!-- Loading -->
-  <p v-if="cargando" role="status" class="py-12 text-center text-sm text-neutral-500">
+  <!-- Loading: solo en la primera carga, al recargar se mantiene la lista visible -->
+  <p v-if="cargando && clientes.length === 0" role="status" class="py-12 text-center text-sm text-neutral-500">
     Cargando clientes…
   </p>
 
@@ -67,7 +69,12 @@
       </div>
 
       <ul role="list" aria-label="Clientes" class="divide-y divide-neutral-200">
-        <ClienteItem v-for="cliente in clientes" :key="cliente.id" :cliente="cliente" />
+        <ClienteItem
+          v-for="cliente in clientes"
+          :key="cliente.id"
+          :cliente="cliente"
+          @editar="emit('editar', cliente)"
+        />
       </ul>
     </div>
   </div>

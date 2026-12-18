@@ -2,9 +2,17 @@
 import { ref, useTemplateRef } from 'vue'
 import ClienteModal from '@/components/ClienteModal.vue'
 import ClientesTabla from '@/components/ClientesTabla.vue'
+import type { Cliente } from '@/types/cliente'
 
 const modalAbierto = ref(false)
+const clienteEnEdicion = ref<Cliente>()
 const tabla = useTemplateRef('tabla')
+
+// Sin cliente abre el formulario vacío; con cliente, en modo edición
+function abrirModal(cliente?: Cliente) {
+  clienteEnEdicion.value = cliente
+  modalAbierto.value = true
+}
 </script>
 
 <template>
@@ -15,18 +23,19 @@ const tabla = useTemplateRef('tabla')
         <button
           type="button"
           class="cursor-pointer rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
-          @click="modalAbierto = true"
+          @click="abrirModal()"
         >
           Crear cliente
         </button>
       </header>
 
-      <ClientesTabla ref="tabla" />
+      <ClientesTabla ref="tabla" @editar="abrirModal" />
     </section>
 
     <ClienteModal
       v-if="modalAbierto"
-      @creado="tabla?.cargarClientes()"
+      :cliente="clienteEnEdicion"
+      @guardado="tabla?.cargarClientes()"
       @cerrar="modalAbierto = false"
     />
   </main>

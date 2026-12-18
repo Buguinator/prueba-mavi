@@ -1,10 +1,13 @@
 <script setup lang="ts">
   import { onMounted, reactive, ref, useTemplateRef } from 'vue'
-  import { crearCliente, ErrorValidacion } from '@/services/clienteService'
-  import type { ErroresCliente } from '@/types/cliente'
+  import { actualizarCliente, crearCliente, ErrorValidacion } from '@/services/clienteService'
+  import type { Cliente, ErroresCliente } from '@/types/cliente'
+
+  // con cliente: modo edición; sin cliente: modo creación
+  const props = defineProps<{ cliente?: Cliente }>()
 
   // emitir eventos para que el componente padre pueda reaccionar a los eventos del modal
-  const emit = defineEmits<{ creado: []; cerrar: [] }>()
+  const emit = defineEmits<{ guardado: []; cerrar: [] }>()
 
   const campos = [
     { nombre: 'nombre_completo', etiqueta: 'Nombre completo', tipo: 'text', autocompletar: 'name', requerido: true },
@@ -14,7 +17,12 @@
   ] as const
 
   const dialogo = useTemplateRef('dialogo')
-  const formulario = reactive({ nombre_completo: '', email: '', telefono: '', empresa: '' })
+  const formulario = reactive({
+    nombre_completo: props.cliente?.nombre_completo ?? '',
+    email: props.cliente?.email ?? '',
+    telefono: props.cliente?.telefono ?? '',
+    empresa: props.cliente?.empresa ?? '',
+  })
   const errores = ref<ErroresCliente>({})
   const errorGeneral = ref('')
   const guardando = ref(false)
@@ -22,7 +30,7 @@
   // showModal() centra el modal, atrapa el foco y permite cerrar con Escape
   onMounted(() => dialogo.value?.showModal())
 
-  // función para guardar el cliente
+  // función para guardar el cliente (crear o actualizar)
   async function guardar() {
     if (guardando.value) return
 
@@ -31,15 +39,22 @@
     errorGeneral.value = ''
 
     try {
-      await crearCliente({ ...formulario, telefono: formulario.telefono.trim() || null })
-      emit('creado')
+      const datos = { ...formulario, telefono: formulario.telefono.trim() || null }
+
+      if (props.cliente) {
+        await actualizarCliente(props.cliente.id, datos)
+      } else {
+        await crearCliente(datos)
+      }
+
+      emit('guardado')
       dialogo.value?.close()
     } catch (e) {
       if (e instanceof ErrorValidacion) {
         errores.value = e.detalles
       } else {
         console.error(e)
-        errorGeneral.value = 'No se pudo crear el cliente. Inténtalo de nuevo.'
+        errorGeneral.value = 'No se pudo guardar el cliente. Inténtalo de nuevo.'
       }
     } finally {
       guardando.value = false
@@ -60,7 +75,9 @@
     @cancel="alCancelar"
     @close="emit('cerrar')"
   >
-    <h2 id="titulo-modal" class="text-lg font-semibold">Crear cliente</h2>
+    <h2 id="titulo-modal" class="text-lg font-semibold">
+      {{ cliente ? 'Editar cliente' : 'Crear cliente' }}
+    </h2>
 
     <form class="mt-5 space-y-4" @submit.prevent="guardar">
       <!-- Campos -->

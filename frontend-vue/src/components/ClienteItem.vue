@@ -2,6 +2,7 @@
   import type { Cliente } from '@/types/cliente'
 
   defineProps<{ cliente: Cliente }>()
+  const emit = defineEmits<{ editar: [] }>()
 </script>
 
 <template>
@@ -14,5 +15,13 @@
       <span class="sr-only">Teléfono: </span>{{ cliente.telefono || '—' }}
     </span>
     <span><span class="sr-only">Empresa: </span>{{ cliente.empresa }}</span>
+    <button
+      type="button"
+      :aria-label="`Editar a ${cliente.nombre_completo}`"
+      class="cursor-pointer self-start justify-self-end font-medium text-neutral-900 underline-offset-4 hover:underline"
+      @click="emit('editar')"
+    >
+      Editar
+    </button>
   </li>
 </template>
