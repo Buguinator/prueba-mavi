@@ -6,3 +6,16 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+// modelo de cliente, adjunte creado_en y actualizado_en para auditoría
+model Cliente {
+  id              String   @id @default(uuid())
+  nombre_completo String
+  email           String   @unique
+  telefono        String?
+  empresa         String
+  creado_en       DateTime @default(now())
+  actualizado_en  DateTime @updatedAt
+
+  @@map("clientes")
+}
