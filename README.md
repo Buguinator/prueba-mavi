@@ -15,16 +15,20 @@ Aplicación web para crear, consultar, editar y eliminar clientes.
 
 ## Instalación
 
+📁 Ruta actual: la carpeta donde quieras guardar el proyecto, por ejemplo `~/Documents`
+
 ```bash
 git clone https://github.com/Buguinator/prueba-mavi.git
 cd prueba-mavi
 ```
 
-El backend y el frontend deben estar en ejecución al mismo tiempo, cada uno en su propia terminal. Los comandos de cada sección parten de la raíz del proyecto (`prueba-mavi`).
+El backend y el frontend deben estar en ejecución al mismo tiempo, cada uno en su propia terminal. Antes de cada bloque de comandos se indica la ruta en la que debes estar al ejecutarlo.
 
 ### 1. Backend
 
 1. Instala las dependencias:
+
+   📁 Ruta actual: `prueba-mavi`
 
    ```bash
    cd backend-nextjs-react
@@ -32,6 +36,8 @@ El backend y el frontend deben estar en ejecución al mismo tiempo, cada uno en 
    ```
 
 2. Crea el archivo de variables de entorno (no hace falta modificarlo):
+
+   📁 Ruta actual: `prueba-mavi/backend-nextjs-react`
 
    ```bash
    cp .env.example .env
@@ -41,6 +47,8 @@ El backend y el frontend deben estar en ejecución al mismo tiempo, cada uno en 
 
 3. Ejecuta las migraciones de la base de datos:
 
+   📁 Ruta actual: `prueba-mavi/backend-nextjs-react`
+
    ```bash
    npx prisma migrate deploy
    ```
@@ -48,6 +56,8 @@ El backend y el frontend deben estar en ejecución al mismo tiempo, cada uno en 
    La base de datos es SQLite, un archivo local: no necesitas instalar ningún servidor. El repositorio incluye `dev.db` con datos de ejemplo, por lo que es normal ver el mensaje `No pending migrations to apply`.
 
 4. Levanta el servidor y deja la terminal abierta:
+
+   📁 Ruta actual: `prueba-mavi/backend-nextjs-react`
 
    ```bash
    npm run dev
@@ -57,7 +67,9 @@ Comprueba que <http://localhost:3000/api/clientes> devuelve la lista de clientes
 
 ### 2. Frontend
 
-1. En otra terminal, instala las dependencias:
+1. Abre otra terminal en la raíz del proyecto e instala las dependencias:
+
+   📁 Ruta actual: `prueba-mavi`
 
    ```bash
    cd frontend-vue
@@ -65,6 +77,8 @@ Comprueba que <http://localhost:3000/api/clientes> devuelve la lista de clientes
    ```
 
 2. Levanta el servidor:
+
+   📁 Ruta actual: `prueba-mavi/frontend-vue`
 
    ```bash
    npm run dev
