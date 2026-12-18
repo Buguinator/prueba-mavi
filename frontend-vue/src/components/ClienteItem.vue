@@ -18,7 +18,7 @@
     <button
       type="button"
       :aria-label="`Editar a ${cliente.nombre_completo}`"
-      class="cursor-pointer self-start justify-self-end font-medium text-neutral-900 underline-offset-4 hover:underline"
+      class="cursor-pointer self-start justify-self-end font-medium text-blue-600 underline-offset-4 hover:underline"
       @click="emit('editar')"
     >
       Editar
