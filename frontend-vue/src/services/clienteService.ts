@@ -23,10 +23,14 @@ export class ErrorValidacion extends Error {
   }
 }
 
-// POST para crear un nuevo cliente
-export async function crearCliente(datos: ClienteInput): Promise<Cliente> {
-  const respuesta = await fetch(API_URL, {
-    method: 'POST',
+// Envía los datos de un cliente y traduce los errores del backend
+async function enviarCliente(
+  url: string,
+  method: 'POST' | 'PUT',
+  datos: ClienteInput,
+): Promise<Cliente> {
+  const respuesta = await fetch(url, {
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(datos),
   })
@@ -41,5 +45,15 @@ export async function crearCliente(datos: ClienteInput): Promise<Cliente> {
     throw new ErrorValidacion({ email: [cuerpo?.error ?? 'El email ya está registrado'] })
   }
 
-  throw new Error(`No se pudo crear el cliente (${respuesta.status})`)
+  throw new Error(`No se pudo guardar el cliente (${respuesta.status})`)
+}
+
+// POST para crear un nuevo cliente
+export function crearCliente(datos: ClienteInput): Promise<Cliente> {
+  return enviarCliente(API_URL, 'POST', datos)
+}
+
+// PUT para actualizar un cliente existente
+export function actualizarCliente(id: string, datos: ClienteInput): Promise<Cliente> {
+  return enviarCliente(`${API_URL}/${encodeURIComponent(id)}`, 'PUT', datos)
 }
