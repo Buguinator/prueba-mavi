@@ -45,7 +45,7 @@ next-env.d.ts
 /generated/prisma
 
 # sqlite
-*.db
+# *.db
 *.db-journal
 *.db-wal
 *.db-shm
