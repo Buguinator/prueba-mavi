@@ -23,6 +23,9 @@
   }
 
   onMounted(cargarClientes)
+
+  // Permite recargar la lista desde el componente padre
+  defineExpose({ cargarClientes })
 </script>
 
 <template>
