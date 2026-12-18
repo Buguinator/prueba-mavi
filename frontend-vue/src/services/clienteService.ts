@@ -57,3 +57,13 @@ export function crearCliente(datos: ClienteInput): Promise<Cliente> {
 export function actualizarCliente(id: string, datos: ClienteInput): Promise<Cliente> {
   return enviarCliente(`${API_URL}/${encodeURIComponent(id)}`, 'PUT', datos)
 }
+
+// DELETE para eliminar un cliente existente
+export async function eliminarCliente(id: string): Promise<void> {
+  const respuesta = await fetch(`${API_URL}/${encodeURIComponent(id)}`, { method: 'DELETE' })
+
+  // 404: el cliente ya no existe, el resultado es el mismo
+  if (!respuesta.ok && respuesta.status !== 404) {
+    throw new Error(`No se pudo eliminar el cliente (${respuesta.status})`)
+  }
+}
