@@ -41,6 +41,7 @@ export async function PUT(
   }
 }
 
+// DELETE para eliminar un cliente existente
 export async function DELETE(
   _request: Request,
   { params }: RouteContext<"/api/clientes/[id]">,
