@@ -9,3 +9,9 @@ export interface Cliente {
   creado_en: string
   actualizado_en: string
 }
+
+// datos que se envían al backend para crear un cliente
+export type ClienteInput = Pick<Cliente, 'nombre_completo' | 'email' | 'telefono' | 'empresa'>
+
+// mensajes de validación del backend, agrupados por campo
+export type ErroresCliente = Partial<Record<keyof ClienteInput, string[]>>
