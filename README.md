@@ -114,6 +114,14 @@ Cuerpo para `POST` y `PUT` (`telefono` es opcional):
 }
 ```
 
+## Decisiones técnicas
+
+- **Backend y frontend separados:** Next.js se usa solo como API, mediante Route Handlers, y Vue consume esa API por HTTP. Cada parte se puede ejecutar y cambiar por separado.
+- **SQLite con Prisma:** el esquema está tipado y los cambios quedan versionados como migraciones. La restricción `UNIQUE` de la base de datos garantiza que el email no se repita.
+- **Validación en dos capas:** el formulario valida antes de enviar para responder de inmediato, y el backend vuelve a validar con Zod porque no puede confiar en el cliente.
+- **Manejo de errores:** la API responde `400` (datos inválidos, con detalle por campo), `404` (cliente inexistente) y `409` (email duplicado). El formulario muestra los errores `400` y `409` junto al campo correspondiente.
+- **Proxy de Vite:** en desarrollo, `/api` se redirige al backend, así no hace falta configurar CORS.
+
 ## Autor
 
 Ing. Jose de Jesus Arroyo Olalde

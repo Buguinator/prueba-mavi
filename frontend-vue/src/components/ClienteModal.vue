@@ -3,6 +3,7 @@
   import ModalBase from '@/components/ModalBase.vue'
   import { actualizarCliente, crearCliente, ErrorValidacion } from '@/services/clienteService'
   import type { Cliente, ErroresCliente } from '@/types/cliente'
+  import { validarCliente } from '@/validations/cliente'
 
   // con cliente: modo edición; sin cliente: modo creación
   const props = defineProps<{ cliente?: Cliente }>()
@@ -32,13 +33,15 @@
   async function guardar() {
     if (guardando.value) return
 
-    guardando.value = true
-    errores.value = {}
+    const datos = { ...formulario, telefono: formulario.telefono.trim() || null }
+
     errorGeneral.value = ''
+    errores.value = validarCliente(datos)
+    if (Object.keys(errores.value).length > 0) return
+
+    guardando.value = true
 
     try {
-      const datos = { ...formulario, telefono: formulario.telefono.trim() || null }
-
       if (props.cliente) {
         await actualizarCliente(props.cliente.id, datos)
       } else {
@@ -67,7 +70,8 @@
     :bloqueado="guardando"
     @cerrar="emit('cerrar')"
   >
-    <form class="mt-5 space-y-4" @submit.prevent="guardar">
+    <!-- novalidate: los mensajes los muestra validarCliente, no el navegador -->
+    <form class="mt-5 space-y-4" novalidate @submit.prevent="guardar">
       <!-- Campos -->
       <div v-for="campo in campos" :key="campo.nombre">
         <label :for="campo.nombre" class="block text-sm font-medium text-neutral-700">
