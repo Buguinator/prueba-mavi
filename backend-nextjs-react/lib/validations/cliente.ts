@@ -11,7 +11,7 @@ export const clienteSchema = z.object({
     .trim()
     .toLowerCase()
     .pipe(z.email("El email no tiene un formato válido")),
-  telefono: z.string("El teléfono debe ser texto").trim().optional(),
+  telefono: z.string("El teléfono debe ser texto").trim().nullish(),
   empresa: z
     .string("La empresa es requerida")
     .trim()
