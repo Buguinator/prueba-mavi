@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { onMounted, reactive, ref, useTemplateRef } from 'vue'
+  import { reactive, ref, useTemplateRef } from 'vue'
+  import ModalBase from '@/components/ModalBase.vue'
   import { actualizarCliente, crearCliente, ErrorValidacion } from '@/services/clienteService'
   import type { Cliente, ErroresCliente } from '@/types/cliente'
 
@@ -16,7 +17,7 @@
     { nombre: 'empresa', etiqueta: 'Empresa', tipo: 'text', autocompletar: 'organization', requerido: true },
   ] as const
 
-  const dialogo = useTemplateRef('dialogo')
+  const modal = useTemplateRef('modal')
   const formulario = reactive({
     nombre_completo: props.cliente?.nombre_completo ?? '',
     email: props.cliente?.email ?? '',
@@ -26,9 +27,6 @@
   const errores = ref<ErroresCliente>({})
   const errorGeneral = ref('')
   const guardando = ref(false)
-
-  // showModal() centra el modal, atrapa el foco y permite cerrar con Escape
-  onMounted(() => dialogo.value?.showModal())
 
   // función para guardar el cliente (crear o actualizar)
   async function guardar() {
@@ -48,7 +46,7 @@
       }
 
       emit('guardado')
-      dialogo.value?.close()
+      modal.value?.cerrar()
     } catch (e) {
       if (e instanceof ErrorValidacion) {
         errores.value = e.detalles
@@ -60,25 +58,15 @@
       guardando.value = false
     }
   }
-
-  // evita cerrar con Escape mientras se guarda
-  function alCancelar(evento: Event) {
-    if (guardando.value) evento.preventDefault()
-  }
 </script>
 
 <template>
-  <dialog
-    ref="dialogo"
-    aria-labelledby="titulo-modal"
-    class="m-auto w-[calc(100%-3rem)] max-w-md rounded-lg bg-white p-6 text-neutral-900 shadow-xl backdrop:bg-black/40"
-    @cancel="alCancelar"
-    @close="emit('cerrar')"
+  <ModalBase
+    ref="modal"
+    :titulo="cliente ? 'Editar cliente' : 'Crear cliente'"
+    :bloqueado="guardando"
+    @cerrar="emit('cerrar')"
   >
-    <h2 id="titulo-modal" class="text-lg font-semibold">
-      {{ cliente ? 'Editar cliente' : 'Crear cliente' }}
-    </h2>
-
     <form class="mt-5 space-y-4" @submit.prevent="guardar">
       <!-- Campos -->
       <div v-for="campo in campos" :key="campo.nombre">
@@ -115,7 +103,7 @@
           type="button"
           :disabled="guardando"
           class="cursor-pointer rounded-md px-4 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 disabled:cursor-default disabled:opacity-50"
-          @click="dialogo?.close()"
+          @click="modal?.cerrar()"
         >
           Cancelar
         </button>
@@ -128,5 +116,5 @@
         </button>
       </div>
     </form>
-  </dialog>
+  </ModalBase>
 </template>

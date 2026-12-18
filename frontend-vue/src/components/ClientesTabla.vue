@@ -4,7 +4,7 @@
   import { obtenerClientes } from '@/services/clienteService'
   import type { Cliente } from '@/types/cliente'
 
-  const emit = defineEmits<{ editar: [cliente: Cliente] }>()
+  const emit = defineEmits<{ editar: [cliente: Cliente]; eliminar: [cliente: Cliente] }>()
 
   const clientes = ref<Cliente[]>([])
   const cargando = ref(true)
@@ -74,6 +74,7 @@
           :key="cliente.id"
           :cliente="cliente"
           @editar="emit('editar', cliente)"
+          @eliminar="emit('eliminar', cliente)"
         />
       </ul>
     </div>

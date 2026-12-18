@@ -2,10 +2,12 @@
 import { ref, useTemplateRef } from 'vue'
 import ClienteModal from '@/components/ClienteModal.vue'
 import ClientesTabla from '@/components/ClientesTabla.vue'
+import EliminarClienteModal from '@/components/EliminarClienteModal.vue'
 import type { Cliente } from '@/types/cliente'
 
 const modalAbierto = ref(false)
 const clienteEnEdicion = ref<Cliente>()
+const clienteAEliminar = ref<Cliente>()
 const tabla = useTemplateRef('tabla')
 
 // Sin cliente abre el formulario vacío; con cliente, en modo edición
@@ -29,7 +31,11 @@ function abrirModal(cliente?: Cliente) {
         </button>
       </header>
 
-      <ClientesTabla ref="tabla" @editar="abrirModal" />
+      <ClientesTabla
+        ref="tabla"
+        @editar="abrirModal"
+        @eliminar="(cliente) => (clienteAEliminar = cliente)"
+      />
     </section>
 
     <ClienteModal
@@ -37,6 +43,13 @@ function abrirModal(cliente?: Cliente) {
       :cliente="clienteEnEdicion"
       @guardado="tabla?.cargarClientes()"
       @cerrar="modalAbierto = false"
+    />
+
+    <EliminarClienteModal
+      v-if="clienteAEliminar"
+      :cliente="clienteAEliminar"
+      @eliminado="tabla?.cargarClientes()"
+      @cerrar="clienteAEliminar = undefined"
     />
   </main>
 </template>
