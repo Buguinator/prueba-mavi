@@ -12,6 +12,12 @@ export default defineConfig({
     tailwindcss(),
     vueDevTools(),
   ],
+  // redirige /api al backend de Next.js en desarrollo (evita problemas de CORS)
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
