@@ -15,6 +15,8 @@ Aplicación web para crear, consultar, editar y eliminar clientes.
 
 ## Instalación
 
+En una terminal, ubícate en la carpeta donde quieras guardar el proyecto, clona el repositorio y entra en la carpeta `prueba-mavi`. Usarás esta misma terminal para el backend y, más adelante, abrirás una segunda para el frontend.
+
 📁 Ruta actual: la carpeta donde quieras guardar el proyecto, por ejemplo `~/Documents`
 
 ```bash
