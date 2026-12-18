@@ -5,7 +5,7 @@
 </script>
 
 <template>
-  <li>
+  <li class="grid grid-cols-clientes gap-x-6 py-3 wrap-anywhere text-neutral-600">
     <span >
       <span class="sr-only">Nombre: </span>{{ cliente.nombre_completo }}
     </span>
