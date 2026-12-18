@@ -40,3 +40,24 @@ export async function PUT(
     throw error;
   }
 }
+
+export async function DELETE(
+  _request: Request,
+  { params }: RouteContext<"/api/clientes/[id]">,
+) {
+  const { id } = await params;
+
+  try {
+    await prisma.cliente.delete({ where: { id } });
+    return new Response(null, { status: 204 });
+  } catch (error) {
+    // P2025: no existe un cliente con ese id
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025"
+    ) {
+      return Response.json({ error: "Cliente no encontrado" }, { status: 404 });
+    }
+    throw error;
+  }
+}
